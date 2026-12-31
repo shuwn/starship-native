@@ -1,0 +1,80 @@
+# Minimal charcoal Powerline prompt inspired by the supplied screenshot.
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+right_format = "[](fg:#3A3A3A)$status$cmd_duration[](fg:#97958E bg:#3A3A3A)$time"
+format = "[  ](fg:#D6D6D6 bg:#3A3A3A)[](fg:#97958E bg:#3A3A3A)${custom.context_directory}${custom.context_node}$git_branch$git_commit${custom.context_python}[](fg:#3A3A3A) "
+command_timeout = 1000
+
+[directory]
+style = "fg:#8DBED0 bg:#3A3A3A"
+format = "[ [󰋜](bold fg:#8DBED0 bg:#3A3A3A)  $path ]($style)"
+home_symbol = "~"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+
+[status]
+disabled = false
+format = "[ $symbol ]($style)"
+symbol = "✘"
+success_symbol = "✔"
+style = "fg:#E0A3AB bg:#3A3A3A"
+success_style = "fg:#B3C99B bg:#3A3A3A"
+
+[cmd_duration]
+min_time = 0
+show_milliseconds = false
+format = "[](fg:#97958E bg:#3A3A3A)[ $duration  ]($style)"
+style = "fg:#C1BEB2 bg:#3A3A3A"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = "[ $time  ]($style)"
+style = "fg:#A3C4BC bg:#3A3A3A"
+
+[python]
+format = '([](fg:#97958E bg:#3A3A3A)[  $virtualenv ]($style))'
+style = "fg:#A9BFA5 bg:#3A3A3A"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+disabled = false
+
+[git_branch]
+format = '[](fg:#97958E bg:#3A3A3A)[ $symbol$branch ]($style)'
+symbol = " "
+style = "fg:#A9BFA5 bg:#3A3A3A"
+
+[git_commit]
+only_detached = true
+format = '[ $hash ]($style)'
+style = "fg:#A9BFA5 bg:#3A3A3A"
+
+[custom.context_directory]
+command = '"$HOME/.config/starship/prompt_context" directory'
+when = true
+shell = ["/bin/sh"]
+format = '([ 󰋜 $output ]($style))'
+style = "fg:#8DBED0 bg:#3A3A3A"
+
+[custom.context_node]
+command = '"$HOME/.config/starship/prompt_context" node'
+when = true
+shell = ["/bin/sh"]
+format = '([](fg:#97958E bg:#3A3A3A)[  $output ]($style))'
+style = "fg:#A9BFA5 bg:#3A3A3A"
+
+[custom.context_repo]
+command = '"$HOME/.config/starship/prompt_context" repo'
+when = true
+shell = ["/bin/sh"]
+format = '([](fg:#97958E bg:#3A3A3A)[ ⬢ $output ]($style))'
+style = "fg:#B5AEC3 bg:#3A3A3A"
+
+[custom.context_python]
+command = '"$HOME/.config/starship/prompt_context" python'
+when = true
+shell = ["/bin/sh"]
+format = '([](fg:#97958E bg:#3A3A3A)[  $output ]($style))'
+style = "fg:#A9BFA5 bg:#3A3A3A"
